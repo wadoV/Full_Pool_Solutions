@@ -1,0 +1,38 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model QuoteRequest {
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Contact
+  name        String
+  email       String
+  phone       String
+
+  // Property details
+  company     String?
+  borough     String
+  properties  Int
+  poolType    String
+  poolSize    String?
+
+  // Service interest
+  services    String   // JSON array stored as string
+  message     String?
+
+  // Status
+  status      String   @default("NEW")
+  notes       String?
+
+  @@map("quote_requests")
+}
